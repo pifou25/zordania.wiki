@@ -2,18 +2,7 @@ TUTORIAL SPECIAL CODEUR 👍
 
 Je précise que ce tuto date un peu (2010) il méritera surement un sévère rafraichissement.
 
-SUBVERSION
-Ce logiciel permet de coder tous ensemble sur une copie du code de Zordania, sans se marcher sur les pieds.
-
-- Vous lisez des textes sur Subversion
-ex : http://hugo.developpez.com/tutoriels/outils/subversion/
-- Vous comprenez ces textes :)
-- Vous installez Subversion (client) : http://tortoisesvn.net/downloads
-- Vous rapatriez le contenu qui se trouve ici : https://iksaif.net/svn/zordania/branches/ avec Subversion (cf "SVN Checkout") dans un dossier sur votre ordi.
-[[ Si on prévoit d'avoir d'autres dossiers dans branches/ il vaut mieux rapatrier branches/ plutôt que branches/dev/, ce sera plus pratique. ]]
-- Vous copiez le dossier où vous voulez et vous supprimez récursivement dans votre copie tous les dossiers .svn, comme ça vous avez une copie sur laquelle vous pouvez faire n'importe quoi et une autre (reliée à Subversion) sur laquelle vous rajouterez vos corrections de bugs par exemple.
-La copie du jeu non reliée à Subversion sera utile notamment pour faire toutes les modifications nécessaires à l'exécution du jeu en local.. ainsi vous ne modifierez pas la copie du jeu reliée à Subversion et vous ne risquez donc pas de provoquer des erreurs avec vos futurs commits.
-
+On utilise GIT (client) et GITHUB (repo) pour la gestion du code (anciennement c'était subversion)
 
 - Considérons que votre code se trouve dans un dossier Jeu/
 Il y a donc Jeu/cache/, Jeu/conf/, Jeu/crons/ ...
