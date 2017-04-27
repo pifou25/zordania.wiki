@@ -1,4 +1,4 @@
-#Le Template Mode D'Emploi
+# Le Template Mode D'Emploi
 
 un template, kesako?
 Le concept du template, c'est la séparation du code (pour nous le php ou SQL) et de l'affichage (la page HTML). Par exemple, zordania est divisé en tout un tas de modules, et chaque module est composé d'une page PHP -dans le rep /modules/[nom du module] - et de son (ou ses) template(s) -dans /templates/fr-FR/modules/[nom du module]. Jusqu'ici tout va bien.
@@ -156,10 +156,8 @@ Problème : il peut arriver qu'on aie une erreur (souvent notice) dans ces fichi
 - on vide complètement le répertoire (ou au minimum on supprime le fichier temporaire incriminé) et ça marche: dans ce cas ça veut dire qu'on avait modifié le fichier template correspondant et que la modif n'avait pas été prise en compte.
 - ça ne marche toujours pas, même après avoir vidé ce cache: je ne sais pas pour l'instant retrouver la source du template à partir de ces fichier temporaires, problème à creuser...
 
-  Supprimer  Editer le 22-02-09 à 17:41:17 par  Joueur  Shàndâr - 
 
-... Battre et Combattre, Honneur, Force et Puissance ...
-[Tutorial] Le Template, mode d'emploi
+# [Tutorial] Le Template, mode d'emploi
 Pour ajouter un "module" à priori c'est très simple:
 Ajouter la page PHP -dans le rep /modules/[nom du module]/page.php
 Ajouter LE template dans /templates/fr_FR/modules/[nom du module]/[nom du module].tpl
