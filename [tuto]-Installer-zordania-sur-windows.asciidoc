@@ -1,4 +1,6 @@
-TUTORIAL SPECIAL CODEUR :
+TUTORIAL SPECIAL CODEUR 👍 
+
+Je précise que ce tuto date un peu (2010) il méritera surement un sévère rafraichissement.
 
 SUBVERSION
 Ce logiciel permet de coder tous ensemble sur une copie du code de Zordania, sans se marcher sur les pieds.
