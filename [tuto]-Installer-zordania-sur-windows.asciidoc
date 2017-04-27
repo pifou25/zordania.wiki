@@ -1,0 +1,294 @@
+TUTORIAL SPECIAL CODEUR :
+
+SUBVERSION
+Ce logiciel permet de coder tous ensemble sur une copie du code de Zordania, sans se marcher sur les pieds.
+
+- Vous lisez des textes sur Subversion
+ex : http://hugo.developpez.com/tutoriels/outils/subversion/
+- Vous comprenez ces textes :)
+- Vous installez Subversion (client) : http://tortoisesvn.net/downloads
+- Vous rapatriez le contenu qui se trouve ici : https://iksaif.net/svn/zordania/branches/ avec Subversion (cf "SVN Checkout") dans un dossier sur votre ordi.
+[[ Si on prévoit d'avoir d'autres dossiers dans branches/ il vaut mieux rapatrier branches/ plutôt que branches/dev/, ce sera plus pratique. ]]
+- Vous copiez le dossier où vous voulez et vous supprimez récursivement dans votre copie tous les dossiers .svn, comme ça vous avez une copie sur laquelle vous pouvez faire n'importe quoi et une autre (reliée à Subversion) sur laquelle vous rajouterez vos corrections de bugs par exemple.
+La copie du jeu non reliée à Subversion sera utile notamment pour faire toutes les modifications nécessaires à l'exécution du jeu en local.. ainsi vous ne modifierez pas la copie du jeu reliée à Subversion et vous ne risquez donc pas de provoquer des erreurs avec vos futurs commits.
+
+
+- Considérons que votre code se trouve dans un dossier Jeu/
+Il y a donc Jeu/cache/, Jeu/conf/, Jeu/crons/ ...
+
+
+POUR VIRTUALISER UN SERVEUR SUR VOTRE ORDI (2 solutions) :
+Ces logiciels (un seul suffit) nous permettront de reproduire en local, sur notre ordi la configuration du serveur de Zordania.
+
+EASYPHP :
+- Installer EasyPHP 2.0 : http://sourceforge.net/project/showfiles.php?group_id=14045
+- Créer un alias : Page d'administration d'EasyPHP -> ajouter ALIAS -> Par Exemple: nom de l'alias : Jeu , adresse de l'alias : E:wampwwwJeu
+- Configuration-PHP : fichier php.ini
+Enlevez le caractère ";" qui se trouve au début de la ligne : default_charset = "iso-8859-1"
+(Ca permet de faire passer le caractère "é" en AJAX... quand vous cliquez sur une case de la carte ça affichera bien "Envoyer une légion").
+- Voir *le paramètre short_open_tag du fichier php.ini, un peu plus bas dans le texte
+- Configuration-Apache : fichier httpd.conf
+Pour activer la réécriture des URL avec le fichier .htaccess :
+** Enlever le # devant : LoadModule rewrite_module modules/mod_rewrite.so
+** Mettre AllowOverride (qui est à None) à All à l'endroit concerné :
+<Directory "E:/wamp/www/Jeu">
+Options FollowSymLinks Indexes
+AllowOverride All
+
+Ensuite redémarrez les services d'EASYPHP
+
+
+OU WAMPSERVER :
+- Installer WampServer : http://www.wampserver.com/download.php
+- Créer un alias : Apache -> Répertoire ALias -> Créer un alias -> Par Exemple: nom de l'alias : Jeu , adresse de l'alias : E:wampwwwJeu
+- Configuration-PHP : fichier php.ini
+Enlevez le caractère ";" qui se trouve au début de la ligne : default_charset = "iso-8859-1"
+(Ca permet de faire passer le caractère "é" en AJAX... quand vous cliquez sur une case de la carte ça affichera bien "Envoyer une légion").
+- Voir *le paramètre short_open_tag du fichier php.ini, un peu plus bas dans le texte
+- Comme pour EasyPHP il faut modifier httpd.conf pour activer la réécriture d'URL :
+** Enlever le # devant : LoadModule rewrite_module modules/mod_rewrite.so
+** Mettre AllowOverride (qui est à None) à All
+
+Ensuite redémarrez les services de WampServer
+
+
+*Concernant le paramètre short_open_tag du fichier php.ini :
+Ce paramètre doit être à "ON" pour pouvoir utiliser les balises simples, dont la balise <?
+Sous EasyPhp 1.8, il est à "ON" par défaut.
+Sous EasyPhp 2.0, il est à "OFF" par défaut.
+Sous WampServer, il est à "OFF" par défaut
+
+Si short_open_tag est à "ON" l'interprétation du code n'est pas très stricte donc le code de Zord fonctionnera.
+Si short_open_tag est à "OFF" l'interprétation du code est plus stricte et donc il faudra respecter notamment cette syntaxe : <?php ?>
+Cette syntaxe n'est pas respectée dans le code actuel de Zord, il faudra donc soit changer tous les <? par des <?php dans les fichiers .php concernés. Soit mettre short_open_tag à "ON".
+
+
+APC
+Ca n'a pas l'air de servir à grand chose, ou du moins on ne remarque pas la différence.
+Installons APC (histoire d'avoir le même environnement que le serveur de prod : http://forums.dev.zordania.com/viewtopic.php?pid=55#p55 )
+
+- Rajouter dans le fichier php.ini:
+** Au niveau des "extension" :
+Code
+extension=php_apc.dll
+
+** Après les "extension" :
+Code
+[APC]
+apc.enabled = 1
+apc.cache_by_default = 1
+apc.enable_cli = 0
+apc.shm_segments = 1
+apc.shm_size = 64
+apc.max_file_size = 1M
+apc.stat=1
+
+
+Remarques : je ne sais pas comment faire évoluer la version comme en vrai.. (cf APC 3.0.19)
+En gros je n'ai rien compris et je n'ai pas cherché à comprendre pour l'instant.
+
+Bon voilà, avec tout ça on devrait avoir un environnement de travail suffisamment proche du serveur de production de Zord.
+On a donc notre serveur maintenant. Il reste encore à modifier un peu le code de Zord pour changer quelques adresses.
+
+
+MODIFICATIONS POUR FAIRE MARCHER LE CODE EN LOCAL :
+
+- rajouter 0.png une image 2x2 pixels transparente dans Jeu/www/img/mbr_logo (si ça n'a pas été révisionné depuis, si ce n'est pas déjà fait donc)
+- Remplacer dans Jeu/crons/cron.php:
+Code
+require_once("/home/zordania/v2/conf/conf.inc.php");
+
+par
+Code
+require_once("../conf/conf.inc.php");
+
+
+- Considérons que dans PHPMyAdmin (Système de Gestion de Base de Données) vous avez une Base de Données qui s'appelle : zordania (vous l'avez créé avec Wamp ou EasyPHP -> PHPMyAdmin...)
+- Dans Jeu/conf/conf.inc.php, remplacez les lignes concernées par les suivantes :
+Code
+define('MYSQL_BASE', 'zordania');
+define('MYSQL_HOST', 'localhost');
+define('MYSQL_USER', 'root');
+define('MYSQL_PASS', '');
+
+
+Code
+define('SITE_URL', "http://".$host."/Jeu/www/");
+define('SITE_DIR', str_replace('conf','',dirname(__FILE__)));
+define('WWW_DIR', SITE_DIR . "www");
+
+
+Code
+define('MBR_LOGO_DIR',SITE_DIR.'wwwimgmbr_logo');
+
+
+Code
+define('ALL_LOGO_DIR',SITE_DIR.'wwwimgal_logo');
+
+
+Finalement, modifier les 3 dernières lignes contenant SITE_DIR n'est pas nécessaire mais je préfère quand même le faire.
+
+Upload des données principales du jeu
+- Télécharger dump.sql : ( http://forums.dev.zordania.com/dump.sql.gz OU http://behodouble.free.fr/Download/dump.rar )
+Le fichier dézippé doit faire environ 70 Mo et être lisible en tant que fichier texte.
+- Téléchargez bigdump.php : http://www.ozerov.de/bigdump.php
+- Ouvrez bigdump.php avec un éditeur de texte comme notepad++ par exemple
+Et remplacez les lignes correspondantes par ça :
+Code
+$db_server = 'localhost';
+
+$db_name = 'zordania';
+
+$db_username = 'root';
+
+$db_password = '';
+
+- En gros suivez ce tuto : http://www.arfooo.com/script-bigdump-impor...lement-n15.html et uploadez dump.sql
+- Ensuite mettez à jour votre BDD en suivant les modifications ici : http://forums.dev.zordania.com/viewtopic.php?id=104
+
+- Remplacez le contenu du fichier Jeu/www/.htaccess par :
+Code
+RewriteEngine on
+RewriteBase /Jeu/www/
+RewriteCond %{HTTP_HOST} !^localhost$ [NC]
+RewriteRule ^(.*)$ http://localhost/Jeu/www/$1 [QSA,R=301,L]
+
+# Cas des xml
+RewriteRule ^([a-zA-Z0-9_]+)-([a-zA-Z0-9_]+).xml$ index.php?display=xml&file=$1&act=$2&%{QUERY_STRING} [L]
+RewriteRule ^([a-zA-Z0-9_]+).xml$ index.php?display=xml&file=$1&%{QUERY_STRING} [L]
+
+# Cas des display comme popup ou on s'en fout de l'url
+RewriteRule ^([a-zA-Z0-9_]+)--([a-zA-Z0-9_]+)-([a-zA-Z0-9_]+).html$ index.php?display=$1&file=$2&act=$3&%{QUERY_STRING} [L]
+RewriteRule ^([a-zA-Z0-9_]+)--([a-zA-Z0-9_]+).html$ index.php?display=$1&file=$2&%{QUERY_STRING} [L]
+
+# Cas des display xhtml normaux
+RewriteRule ^([a-zA-Z0-9_]+)-([a-zA-Z0-9_]+).html$ index.php?file=$1&act=$2&%{QUERY_STRING} [L]
+RewriteRule ^([a-zA-Z0-9_]+).html$ index.php?file=$1&%{QUERY_STRING} [L]
+
+RewriteRule ^img/mbr_logo/([0-9]+).png$ img/mbr_logo/index.php?mid=$1 [L]
+RewriteRule ^img/al_logo/([0-9]+).png$ img/al_logo/index.php?alid=$1 [L]
+RewriteRule ^img/al_logo/([0-9]+)-thumb.png$ img/al_logo/index.php?alid=$1&thumb=true [L]
+
+<FilesMatch ".(gif|jpe?g|png)$">
+ErrorDocument 404 img/404.png
+</FilesMatch>
+
+<FilesMatch "([0-9]+)(-thumb).png$">
+ErrorDocument 404 img/mbr_logo/0.png
+</FilesMatch>
+
+<FilesMatch ".(compiled.php|class.php|inc|log)$">
+deny from all
+</FilesMatch>
+
+
+
+Deny from 86.192.20.51
+
+
+
+
+Et pour finir, si vous avez bien créez un alias de la même manière que mon exemple ci-dessus (voir EasyPHP ou WampServer) alors en allant à l'adresse : http://localhost/Jeu/www avec votre navigateur internet ça devrait marcher.
+Et si ça ne marche pas vous vous suicidez. :)
+Voilà.
+
+
+
+ENVIRONNEMENT DE DEVELOPPEMENT :
+Je vais vous présenter quelques logiciels bien pratiques pour coder et débugger sous Windows.
+
+Mode SITE_DEBUG :
+Permet de voir les opérations effectuées par le serveur 
+- Dans le fichier Jeu/conf/conf.inc.php
+Remplacez : 
+Code
+define('SITE_DEBUG',false);
+
+par :
+Code
+define('SITE_DEBUG',true);
+
+Ainsi vous verrez apparaître en bas de chaque page du jeu les opérations effectuées par le serveur.
+
+NOTEPAD++ :
+C'est un super éditeur de texte pour programmer
+- installer notepad++ : http://notepad-plus.sourceforge.net/fr/download.php?lang=fr
+
+NETBEANS IDE EARLY ACCESS FOR PHP
+C'est un environnement pour débugger, pour rechercher facilement dans le contenu des fichiers...
+- installer JDK 6 Update 10 with Java EE : http://java.sun.com/javase/downloads/index.jsp
+- installer NetBeans early php : http://bits.netbeans.org/download/trunk/nightly/latest/
+
+XDEBUG (nécessaire pour le débuggage PHP avec Netbeans)
+- Avec EasyPHP voir ici (pas encore testé) : http://dev.piwik.org/trac/wiki/HowToSetupD...ironmentWindows
+- Avec WampServer (testé) :
+** Télécharger : http://xdebug.org/link.php?url=xdebug203-52-win
+** Mettez php_xdebug-2.0.3-5.2.5.dll dans le dossier E:/wamp/bin/php/php5.2.6/ext/
+** Dans le fichier php.ini rajoutez après les "extension" :
+Code
+[xdebug]
+; Extension du serveur xdebug
+zend_extension_ts="E:/wamp/bin/php/php5.2.6/ext/php_xdebug-2.0.3-5.2.5.dll"
+xdebug.remote_enable=1
+
+
+Ensuite avec NetBeans vous pourrez debugger.
+Mais il se trouve que pour débugger correctement il faut que le projet se trouve dans le même dossier que le premier fichier que NetBeans va lancer pour débugger notre projet.
+Hors le projet se trouve dans Jeu/ et le premier fichier à lancer c'est /Jeu/www/index.php
+Donc (petite feinte spéciale Firki introuvable sur le net, j'vous jure, personne n'a la réponse, à part moi, même sur www.developpez.com) il faut rajouter par exemple un fichier netbeansdebug.php dans le dossier Jeu/ avec :
+Code
+<?php
+header('Location: /Jeu/www/index.php');
+?>
+
+Le plus dur était de trouver pourquoi ça ne marchait pas. Je vous économise quelques longues heures de recherche là.
+
+Ensuite il faut dire à NetBeans d'utiliser netbeansdebug.php comme "indexfile" (fichier de départ pour le débuggage).
+Ca se fait dans "Propriétés" du projet.
+Et tant que vous êtes dans "Propriétés" vous devriez choisir le codage ("Default Encoding") ISO-8859-1 pour le projet.
+
+Vous pouvez lire ça vite fait pour comprendre le principe de fonctionnement de Netbeans IDE Early Access for PHP : http://www.phpfrance.com/forums/voir_reponse-254919.php
+
+- Remarque :
+* Par défaut NetBeans semble ne pas afficher les fichiers qui commencent par un "." mais vous pouvez régler ce problème dans Outils -> Options -> Advanced Options -> IDE Configuration -> System -> System Settings ->
+Remplacez l'expression Ignored Files par défaut :
+Code
+^(CVS|SCCS|vssver.?.scc|#.*#|%.*%|.(cvsignore|svn|DS_Store)|_svn)$|~$|^..*$
+
+par celle-ci, par exemple, pour afficher les .htaccess et .htpasswd :
+Code
+^(CVS|SCCS|vssver.?.scc|#.*#|%.*%|.(cvsignore|svn|DS_Store)|_svn)$|~$|^.(?!htaccess|htpasswd$)
+
+
+Différences actuelles entre local et prod :
+- <erreur>division par zéro quand j'attaque une légion sur un village en attaquant les bâtiments aussi
+
+
+MAIL
+(pas tester encore sur EasyPHP)
+- Configurer smtp sur le serveur local : php.ini :
+Code
+[mail function]
+; For Win32 only.
+SMTP = smtp.orange.fr
+smtp_port = 25
+
+; For Win32 only.
+;sendmail_from = votre adresse mail
+
+; For Unix only. You may supply arguments as well (default: "sendmail -t -i" ).
+;sendmail_path =
+
+; Force the addition of the specified parameters to be passed as extra parameters
+; to the sendmail binary. These parameters will always replace the value of
+; the 5th parameter to mail(), even in safe mode.
+;mail.force_extra_parameters =
+
+
+En fait il faut enlever le ; devant sendmail_from sinon la fonction n'est pas active et ensuite compléter avec l'adresse email désirée.
+
+
+
+CRON (pas encore assez clair dans mon esprit)
+- Lancer crons/cron.php pour faire passer un tour. Ne marche qu'une fois par périodeSPEED (1h pour SPEED_NORMAL, 30min pour SPEED_FAST ...) donc il doit y avoir une vérification quelque part.
+- Dans Ordinateur/Clique Droit/Gérer/Planificateur/Biblioth/Zordania/Zrd_con pour lancer le cron.php toutes les 5 minutes par exemple
