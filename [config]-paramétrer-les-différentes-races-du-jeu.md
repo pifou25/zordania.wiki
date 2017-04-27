@@ -82,16 +82,11 @@ Et pour finir le 4.descr.conf est le fichier à modifier pour attribuer une desc
 Code
 {comp[4][descr][1]} = ##Puissant sortilège permettant, pendant un temps, de renforcer le potentiel destructeur de vos troupes.##
 {comp[4][descr][2]} = ##Blabla.##
-  Supprimer  Editer le 26-07-09 à 03:41:13 par  Joueur  Shàndâr - 
 
-... Battre et Combattre, Honneur, Force et Puissance ...
-Ajouter une compétence
+...
 hop !! je précise qu'on met la liste des héros aussi dans chaque compétence. Et peut etre qu'il y aura d'autres trucs spécifiques à ajouter on verra. En tout cas héros tours prix et bonus ça me semble le minimum.
 
-  Supprimer  Editer le 30-07-09 à 23:45:11 par  Admin  Pifou - 
-
-pas glop ! pas glop !
-Ajouter une compétence
+...
 Correction.
 Après maintes discutions et réflexions durant des heures, les autorités compétentes (représenté en vert) ont décidé de plutôt lister les compétences dans le conf des héros plutôt que de lister les héros dans le conf des comp.
 
