@@ -19,3 +19,9 @@ install zord, commandes de droits pour le serveur
 [CODE]
 sudo chmod -R 770 /var/www/zordania 
 sudo chgrp -R www-data /var/www/zordania[/CODE]
+
+# Windows
+exporter une bdd mysql dans un fichier *.sql (non compressé)
+C:\ProgramData\wamp64\bin\mysql\mysql5.7.14\bin>mysqldump -u root -p zordania > zordania.empty.sql
+importer : 
+mysql -u root -p -f zordania.empty.sql
