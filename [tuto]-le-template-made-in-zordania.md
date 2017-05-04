@@ -1,6 +1,6 @@
 # Le Template Mode D'Emploi
 
-un template, kesako?
+**un template, kesako?**
 Le concept du template, c'est la séparation du code (pour nous le php ou SQL) et de l'affichage (la page HTML). Par exemple, zordania est divisé en tout un tas de modules, et chaque module est composé d'une page PHP -dans le rep /modules/[nom du module] - et de son (ou ses) template(s) -dans /templates/fr-FR/modules/[nom du module]. Jusqu'ici tout va bien.
 
 Le template est donc un concept, ce que je dirais ici (en particulier pour la syntaxe du template) est bien souvent spécifique au template utilisé pour zordania. Le template est tout entier défini par la librairie /lib/tpl.class.php, c'est ce fichier qui fait l'analyse des fichiers tpl.
@@ -18,21 +18,21 @@ dans cet exemple j'ai simplement créé une variable $module_tpl dans le templat
 La partie TPL :
 Ici c'est du HTML de base, auquel on ajoute quelques "balises" supplémentaires.
 par exemple pour écrire la valeur de la variable que j'ai définie précédemment il suffirait de l'écrire entre crochets { }, par exemple pour le mettre en titre :
-Code
-<h3>{module_tpl}</h3>
+
+    <h3>{module_tpl}</h3>
 
 bien sur, pas de "echo" ni rien puisque ici ce n'est pas du code php.
 
 Attention ! on serait tenté de croire que super, on peut ne modifier que le code ça n'aura aucune incidence sur le template, l'expérience nous a montré que pas du tout! on ajoute une variable $egale_init pour l'initiative dans la page.php du module war, elle n'est pas du tout connu dans le template, et bug...
 
 Un autre exemple, un peu plus détaillé : je voudrais afficher à la fin du rapport de combat la fatigue accumulée par les 2 légions. la fatigue est calculée en fin du fichier /modules/war/page.php, où j'ajoute ces 2 lignes:
-Code
-$bilan['leg1']['fatigue'] = $fat1;
-$bilan['leg2']['fatigue'] = $fat2;
+
+    $bilan['leg1']['fatigue'] = $fat1;
+    $bilan['leg2']['fatigue'] = $fat2;
 
 le tableau $bilan contient toutes les infos concernant l'attaque, c'est donc utile et cohérent de la réutiliser ici. La variable $bilan est déjà transmise au template en plus (vers la fin du fichier):
-Code
-$_tpl->set("bilan", $bilan);
+
+    $_tpl->set("bilan", $bilan);
 
 Il nous reste plus qu'à l'ajouter dans le template (/templates/fr_FR/modules/war/war.tpl) après le nom et l'xp de la légion concernée :
 Code
