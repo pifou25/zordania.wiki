@@ -50,7 +50,7 @@ Jusqu'ici c'était simple. Là où ça se complique c'est lorsqu'il y a des bali
 
 # Les Balises Pseudo-HTML
 
-Les balises du template sont comme pour le HTML des tags entourés des < .. > et ont toujours le même tag fermant. C'est donc une syntaxe de type XML. Cela permet d'imbriquer à l'infini autant de balises qu'on veut. Il faut donc bien penser à fermer chaque balise ouverte.
+Les balises du template sont comme pour le HTML des tags entourés des &lt; .. &gt; et ont toujours le même tag fermant. C'est donc une syntaxe de type XML. Cela permet d'imbriquer à l'infini autant de balises qu'on veut. Il faut donc bien penser à fermer chaque balise ouverte.
 
 ### La balise de test 'IF'
 
@@ -58,7 +58,8 @@ Les balises du template sont comme pour le HTML des tags entourés des < .. > et
     ...
     </if>
 
-La condition est du vrai code php (ici la fonction isset) mis à part que les variables ne sont pas appelées avec leur signe $ mais avec la syntaxe propre au template, donc entre crochets { }. Comme on s'y attend, le texte HTML ou les balises template entre le <if></if> seront affichées / analysées si la condition est vérifiée.
+La condition est du vrai code php (ici la fonction isset) mis à part que les variables ne sont pas appelées avec leur signe $ mais avec la syntaxe propre au template, donc entre crochets { }. Comme on s'y attend, le texte HTML ou les balises template entre le &lt;if&gt;&lt;/if&gt; seront affichées / analysées si la condition est vérifiée.
+
 Plusieurs tests, avec elseif et/ou else:
 
 	<if cond="isset({bilan[{i}]})">
@@ -77,7 +78,7 @@ Plusieurs tests, avec elseif et/ou else:
 	...
 	</foreach>
 
-Pour cela il faut avoir défini la variable $bilan['butin']['1'] comme étant elle même un tableau (en fait c'est la même variable que dans l'exemple précédent). Cette boucle fonctionne exactement comme en php: foreach($bilan['butin'][1] as $res_type => $res_nb) ces 2 variables existent donc dans le template à l'intérieur des balises _foreach_ et peuvent être utilisées dans la boucle, et {res_nb} peut aussi bien être un tableau.
+Pour cela il faut avoir défini la variable $bilan['butin']['1'] comme étant elle même un tableau (en fait c'est la même variable que dans l'exemple précédent). Cette boucle fonctionne exactement comme en php: foreach($bilan['butin'][1] as $res_type =&gt; $res_nb) ces 2 variables existent donc dans le template à l'intérieur des balises _foreach_ et peuvent être utilisées dans la boucle, et {res_nb} peut aussi bien être un tableau.
 
 ### La balise 'FOR' 
 La balise for existe aussi, elle se définit ainsi : pour i allant de 0 à 10 par pas de 1:
@@ -90,14 +91,14 @@ Il existe probablement la boucle while classique, si je le trouve je l'ajouterai
 
 ### La balise d'inclusion 'INCLUDE'
 
-<include file="modules/war/round.tpl" cache="1" />
+	<include file="modules/war/round.tpl" cache="1" />
 
-Comme le veut la syntaxe XML, c'est une balise auto fermante (pas de </include> nulle part). Cette balise permet d'inclure, et donc analyser, un autre template. Celui ci n'a aucun fichier php associé, c'est à nous de le gérer au besoin. Je ne parle pas de l'option 'cache="1"' pour l'instant.
+Comme le veut la syntaxe XML, c'est une balise auto fermante (pas de &lt;/include&gt; nulle part). Cette balise permet d'inclure, et donc analyser, un autre template. Celui ci n'a aucun fichier php associé, c'est à nous de le gérer au besoin. Je ne parle pas de l'option 'cache="1"' pour l'instant.
 
 
 ### La balise 'ZIMG*' image de zordania
 
-Une balise spécifique à zordania et absolument indispensable : afficher une unité / ressource / terrain / batiment / terrains / recherches simplement? le tag <img /> avec src correspondant, selon la race bien sur, et la description (title alt)
+Une balise spécifique à zordania et absolument indispensable : afficher une unité / ressource / terrain / batiment / terrains / recherches simplement? le tag &lt;img /&gt; avec src correspondant, selon la race bien sur, et la description (title alt)
 
 Les balises image de zordania : par exemple pour les unités, suffixe = unt, on donne la race ciblée et le numéro (id) de l'unité:
 
@@ -131,7 +132,7 @@ cette balise écrit simplement le résultat de l'opération, comme : echo ($i+1)
 
 	<set name="result" value="{bilan[{i}]}" />
 
-Comme précédemment une balise auto fermante (pas de </set>). C'est l'équivalent de, dans le code php: $_tpl->set('result', $bilan[$i]); ... alors pourquoi le mettre ici plutôt que dans le code php?
+Comme précédemment une balise auto fermante. C'est l'équivalent de, dans le code php: $_tpl-&gt;set('result', $bilan[$i]); ... alors pourquoi le mettre ici plutôt que dans le code php?
 
 ...
 
@@ -166,7 +167,7 @@ Exemple à éviter : on ne devrait JAMAIS voir ceci:
 	</div>
 	</else>
 
-Parce que le <div> ouvert est fermé 2 fois. En fait non, il sera fermé 1 seule fois, ce code marcherait, mais ça devient vite illisible, donc prohibé. (ça fait partie des bonnes pratiques du template).
+Parce que le div ouvert est fermé 2 fois. En fait non, il sera fermé 1 seule fois, ce code marcherait, mais ça devient vite illisible, donc prohibé. (ça fait partie des bonnes pratiques du template).
 
 	<div> blablabla
 	<if cond='isset({i}'>
@@ -181,6 +182,7 @@ Parce que le <div> ouvert est fermé 2 fois. En fait non, il sera fermé 1 seule
 
 
 ### La balise 'ZIMGBAR'
+
 pour le fun (et puis aussi parce que c'est bien pratique) j'ai ajouté une nouvelle balise au template 
 
 	<zimgbar per="{_user[hro_vie]}" max="{_user[hro_vie_conf]}" />
