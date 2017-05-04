@@ -5,11 +5,11 @@ Le concept du template, c'est la séparation du code (pour nous le php ou SQL) e
 
 Le template est donc un concept, ce que je dirais ici (en particulier pour la syntaxe du template) est bien souvent spécifique au template utilisé pour zordania. Le template est tout entier défini par la librairie /lib/tpl.class.php, c'est ce fichier qui fait l'analyse des fichiers tpl.
 
-La partie PHP :
+## La partie PHP :
 Facile, c'est le php classique que vous connaissez sans doute.
 Comme on travaille par modules, toute la partie commune (identification, gestion des droits globaux, les menus du haut et du coté...) sont gérés par ailleurs, avec leur propre template.
 Seul truc: ne jamais "écrire" directement ici (echo ou print_r) car ça écrira du texte en tout début de page (avant même le 1er tag <html>). Tout se joue dans la variable $_tpl qu'il s'agit donc de renseigner : on va en quelque sorte transmettre une variable ou un texte au template:
-Code
+
     $_tpl->set('module_tpl','modules/a_propos/dev.tpl');
 
 un exemple simple pour débuter c'est la page "à propos"...
