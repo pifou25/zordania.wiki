@@ -3,12 +3,18 @@
 **un template, kesako?**
 Le concept du template, c'est la séparation du code (pour nous le php ou SQL) et de l'affichage (la page HTML). Par exemple, zordania est divisé en tout un tas de modules, et chaque module est composé d'une page PHP -dans le rep /modules/[nom du module] - et de son (ou ses) template(s) -dans /templates/fr-FR/modules/[nom du module]. Jusqu'ici tout va bien.
 
-Le template est donc un concept, il existe tout un tas de frameworks permettant de l’appliquer ; ce que je dirais ici (en particulier pour la syntaxe du template) est donc spécifique au template utilisé pour zordania. Le « framework » est tout entier défini par la librairie /lib/tpl.class.php, c'est ce fichier qui fait l'analyse des fichiers tpl et les compile en des fichiers php dans le rep /tmp.
+Le template est donc un concept, il existe tout un tas de frameworks permettant de l’appliquer ; ce que je dirais ici (en particulier pour la syntaxe du template) est spécifique au template utilisé pour zordania. Le « framework » est tout entier défini par la librairie /lib/tpl.class.php, c'est ce fichier qui fait l'analyse des fichiers tpl et les compile en des fichiers php dans le rep /tmp.
+
+Le nom du module est le 1er mot-clé dans l'URL (après le nom de dommaine bien sûr). Le 2e mot-clé est l'action, et on peut éventuellement ajouter des parmètres dans l'URL. 'sous-action' ... ex:
+
+> www.zordania.com/btc-use.html?sub=list
+
+module=btc (la gestion des bâtiments) action=use et 'sub' qui est un paramètre souvent utilisé pour 'sous-action'
 
 ## La partie PHP :
 _Facile, c'est le php classique que vous connaissez sans doute._
 Comme on travaille par modules, toute la partie commune (identification, gestion des droits globaux, les menus du haut et du coté...) sont gérés par ailleurs, avec leur propre template.
-Seul truc: ne jamais "écrire" directement ici (echo ou print_r) car ça écrira du texte en tout début de page (avant même le 1er tag <html>). Tout se joue dans la variable $_tpl qu'il s'agit donc de remplir : on va en quelque sorte transmettre une variable ou un texte au template:
+Seul truc: ne jamais "écrire" directement ici (echo ou print_r) car ça écrira du texte en tout début de page ( avant même le 1er tag &lt;html&gt; ). Tout se joue dans la variable $_tpl qu'il s'agit donc de remplir : on va en quelque sorte transmettre une variable ou un texte au template:
 
     $_tpl->set('module_tpl','modules/a_propos/dev.tpl');
 
@@ -206,16 +212,7 @@ La balise eval :
 C'est la porte ouverte à toutes les fenêtres, dans le sens où on peut vraiment mettre ce qu'on veut comme code php à faire évaluer...
 
 
-
-# Le Cache
-
-Pour aller plus loin, il faudrait approfondir le système de cache. Le cache c'est le fonctionnement par lequel le moteur de template copie dans le rep /tmp le résultat "partiellement compilé" du template. C'est un truc illisible, plus proche du php que du HTML d'ailleurs (en fait c'est un fichier php), qui est donc généré à la volée et peut être réutilisé ou pas selon la bonne idée du moteur de template.
-**Problème :** il peut arriver qu'on aie une erreur (souvent notice) dans ces fichiers temporaires! 2 cas possibles:
-- on vide complètement le répertoire (ou au minimum on supprime le fichier temporaire incriminé) et ça marche: dans ce cas ça veut dire qu'on avait modifié le fichier template correspondant et que la modif n'avait pas été prise en compte.
-- ça ne marche toujours pas, même après avoir vidé ce cache: il faut rechercher le fichier template source. Le nommage des fichiers compilés respecte une syntaxe (fr_fr est la langue, ensuite le nom du module, puis le nom du fichier tpl concerné)
-
-
-### Nouveau module
+# Nouveau module
 
 Pour ajouter un "module" à priori c'est très simple:
 Ajouter la page PHP -dans le rep /modules/[nom du module]/page.php
@@ -239,8 +236,17 @@ Il n'y a pas de minimum syndical pour le template, vide ça marche aussi.
 
 
 
+# Le Cache
+
+Pour aller plus loin, il faudrait approfondir le système de cache. Le cache c'est le fonctionnement par lequel le moteur de template copie dans le rep /tmp le résultat "partiellement compilé" du template. C'est un truc illisible, plus proche du php que du HTML d'ailleurs (en fait c'est un fichier php), qui est donc généré à la volée et peut être réutilisé ou pas selon la bonne idée du moteur de template.
+**Problème :** il peut arriver qu'on aie une erreur (souvent notice) dans ces fichiers temporaires! 2 cas possibles:
+- on vide complètement le répertoire (ou au minimum on supprime le fichier temporaire incriminé) et ça marche: dans ce cas ça veut dire qu'on avait modifié le fichier template correspondant et que la modif n'avait pas été prise en compte.
+- ça ne marche toujours pas, même après avoir vidé ce cache: il faut rechercher le fichier template source. Le nommage des fichiers compilés respecte une syntaxe (fr_fr est la langue, ensuite le nom du module, puis le nom du fichier tpl concerné)
+
+
+
 # TroubleShooting
 
-- note utile à savoir : il ne faut pas ajouter du texte, même un simple commentaire HTML, entre une balise fermante </if> et une ouvrante <else> ou <elseif>. C'est une erreur fatale...
+- note utile à savoir : il ne faut pas ajouter du texte, même un simple commentaire HTML, entre une balise fermante &lt;/if&gt; et une ouvrante &lt;else&gt; ou &lt;elseif&gt;. C'est une erreur fatale...
 
 - todo : comment débugger les notices des templates.
