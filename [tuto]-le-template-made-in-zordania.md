@@ -126,7 +126,7 @@ Le résultat ressemblera par exemple à (race 4, unité n°15) :
 
 Vous avez à votre disposition les tags **zimgunt** (unité), **zimgres** (ressource), **zimgbtc** (bâtiment), **zimgtrn** (terrain) et **zimgsrc** (recherche), et aussi (new!) pour les compétences **zimgcomp** simplement avec la race et le numéro de l'unité / ressource / ...
 
-### La balise zurlmbr
+### La balise ZURLMBR
 
 Sur le même modèle que la précédente, avec le pseudo, l'id du membre et le groupe:
 
@@ -134,7 +134,7 @@ Sur le même modèle que la précédente, avec le pseudo, l'id du membre et le g
 
 qui donne ce résultat:
 
-   <img src="img/groupes/10.png" alt="Admin" title="Admin"/>&nbsp;<a href="member-Pifou.html?mid=9" title="Infos sur Pifou">Pifou</a>
+    <img src="img/groupes/10.png" alt="Admin" title="Admin"/>&nbsp;<a href="member-Pifou.html?mid=9" title="Infos sur Pifou">Pifou</a>
 
 ### La balise 'MATH'
 pour les matheux - pour les opérations entre autre :
