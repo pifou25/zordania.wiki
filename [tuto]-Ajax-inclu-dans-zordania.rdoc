@@ -1,24 +1,24 @@
-### edit: à actualiser!
+=== === edit: à actualiser!
 c'est périmé, désormais on fait plus simple avec moins de code grâce à jQuery.
 d'ailleurs il faudra voir si jQuery doit être mis à jour aussi...
 
-# Ajax
+= = Ajax
 
 l'ajax c'est facile en fait :p et ça ajoute beaucoup à la navigation sur les sites. Le principe est simple, et pour zordania en fait la mise en oeuvre est assez simple aussi.
 
-## Principe :
+== == Principe :
 
 Du point de vue de l'utilisateur: sur ma page, je fais une action qui ne recharche pas toute la page. on a même l'impression que ça n'a rien chargé du tout (ça pourrait être purement javascript, exécuté uniquement sur le navigateur, mais en fait pas du tout)
 
 Du point de vue technique: le clic déclenche une action javascript... qui envoie une requête mais SANS recharger la page. à la réception de la réponse requête, c'est encore javascript qui traite le résultat.
 
-### mise en place :
+=== === mise en place :
 j'ai choisi d'utiliser un bouton (mais ça marche aussi avec des liens, suffit d'utiliser onclick à la place de href)
-Code
+
     <input type="button" value="Prévisualiser" onclick="showMsgPreview();" />
 
 J'appelle donc cette fonction showMsgPreview() qui est à ajouter dans le template (on pourrait mutualiser ensuite, mais faisons simple)
-Code
+
     <script type="text/javascript">
     <!-- // prévisualisation du message ...
     function showMsgPreview(frm) {
@@ -35,10 +35,12 @@ Code
     </script>
 
 Cette fonction va appeler une page (à faire donc) :
+
 www.zordania.com/ajax--forum-post.html?tid={tid}
+
 j'ai choisis la méthode POST parce que j'envoie les données d'un formulaire; le data, c'est justement ce formulaire (message c'est l'id du textarea) et pst_msg sera le nom de variable en php.
 Et la fonction de callback, c'est la fonction qui sera exécutée à réception du message... je dois donc aussi la créer, ici dans le template, dans le même block JS :
-Code
+
     	<script type="text/javascript">
     	<!-- // prévisualisation du message ...
     	function showMsgInfoCallback(xmlhttp) {
@@ -77,8 +79,11 @@ Code
     	}
     	?>
 
+
 j'ai laissé l'essentiel, pour illustrer:
+
 récupérer la variable $pst_msg ... la vérifier, puis la 'parser' (on y applique le bbcode), ajouter d'autres informations éventuellement, envoyer tout ça au template. Pour le coup, j'ai créé un nouveau template ( ... modules/forum/post.tpl dans le rep template), il est très simple. Il est exactement ce qui va être affiché dans le div "preview" cité au début. (aucun autre template, ni menu ni rien, uniquement celui la).
 
 Voila, c'est plus un pense bête qu'un vrai tuto construit. j'écris ça sur le pouce avant d'aller dormir.
+
 Mais vos questions m'aideront à mieux détailler et étoffer!
