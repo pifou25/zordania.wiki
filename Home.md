@@ -8,6 +8,12 @@ Ces pages sont directement issues du forum de Zordania, où les développeurs pa
 * [tuto] Installer zordania sur windows
 * [tuto] le template made in zordania
 
+# Requirements
+
+Pour faire fonctionner le jeu il faut au minimum: wamp ou lamp
+versions en cours: apache v2.4.23 - php 5.6.25 - mysql 5.7.14
+jquery inclu v1.9
+
 # Contenu
 * v2 / contient tout le jeu, voici l'organisation des scripts et images*
 * /cache : contient des fichiers de cache. à ignorer
