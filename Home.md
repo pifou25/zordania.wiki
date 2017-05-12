@@ -10,7 +10,7 @@ Ces pages sont directement issues du forum de Zordania, où les développeurs pa
 
 # Requirements
 
-Pour faire fonctionner le jeu il faut au minimum: wamp ou lamp
+Pour faire fonctionner le jeu il faut au minimum: wamp ou lamp, aujourd'hui a tourne sous win8.1
 versions en cours: apache v2.4.23 - php 5.6.25 - mysql 5.7.14
 jquery inclu v1.9
 
