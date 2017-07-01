@@ -101,6 +101,13 @@ Il existe probablement la boucle while classique, si je le trouve je l'ajouterai
 
 Comme le veut la syntaxe XML, c'est une balise auto fermante (pas de &lt;/include&gt; nulle part). Cette balise permet d'inclure, et donc analyser, un autre template. Celui ci n'a aucun fichier php associé, c'est à nous de le gérer au besoin. Je ne parle pas de l'option 'cache="1"' pour l'instant.
 
+Attention de ne pas confondre avec la balise suivante ...
+
+### La balise LOAD
+
+	<load file="config/config.config" />
+
+Cette balise permet de charger un fichier de configuration, contenant une liste de variables / valeurs, en fait un tableau.
 
 ### La balise 'ZIMG*' image de zordania
 
