@@ -87,7 +87,7 @@ Ensuite retournez sur le terminal et tapez:
 
 Si vous voyez des lignes s'afficher d'elles-même, tout est bon, vous pouvez fermer le terminal.
 
-**Étape 3 : Paramétrage des ressources et import de la base de données.
+**Étape 3 : Paramétrage des ressources et import de la base de données.**
 
 Lorsque vous êtes sur la page navigateur de MAMP, il existe une barre an haut de la page.
 
