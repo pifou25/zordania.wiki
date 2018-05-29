@@ -18,7 +18,7 @@ j'ai choisi d'utiliser un bouton (mais ça marche aussi avec des liens, suffit d
     <input type="button" value="Prévisualiser" onclick="showMsgPreview();" />
 
 J'appelle donc cette fonction showMsgPreview() qui est à ajouter dans le template (on pourrait mutualiser ensuite, mais faisons simple)
-
+```javascript
     <script type="text/javascript">
     <!-- // prévisualisation du message ...
     function showMsgPreview(frm) {
@@ -33,7 +33,7 @@ J'appelle donc cette fonction showMsgPreview() qui est à ajouter dans le templa
     }
     -->
     </script>
-
+```
 Cette fonction va appeler une page (à faire donc) :
 
 www.zordania.com/ajax--forum-post.html?tid={tid}
